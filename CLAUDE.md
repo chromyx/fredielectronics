@@ -103,6 +103,7 @@ If a clone was made without it: `git config core.longpaths true`, then `git rest
 - No daily backup of `~/fredi/data` + `~/fredi/media` on the server yet; Namecheap AutoBackup status not checked.
 - No security headers yet (HSTS, CSP, X-Frame-Options…); `/api` access rules not audited.
 - `~/fredi/repo` (1.2 GB, first-setup clone) is unused and can be deleted.
+- Client presentations live outside git as static folders under `~/fredielectronics_public/projekt/`, each locked with cPanel Directory Privacy (LiteSpeed serves them before the Node app). Not in the repo because the repo is public.
 - Unused: GitHub secrets `NC_*` and the `github-actions-deploy-fredi` key in the server's `authorized_keys` (old SSH upload, replaced by the pull model).
 - Products / shop section not built yet (planned, same admin).
 
@@ -140,3 +141,4 @@ If a clone was made without it: `git config core.longpaths true`, then `git rest
 
 - **2026-11-18** – Fresh clone on Windows (long paths on, `npm ci`, new `.env`, database copied, dev server checked). Rewrote this file as the shared context for all devices, added `ROADMAP.md`, the session-reminder hook (`.claude/settings.json`), and regenerated `src/payload-types.ts` (Facebook/LinkedIn fields were missing). Found: ESLint config broken, launch.json paths tied to the original PC.
 - **2026-11-18 → 11-23 (second PC)** – Went live: hosted on Namecheap (fav.al cPanel, Node.js App), GitHub builds + server pulls via cron, Let's Encrypt via acme.sh; DNS moved from Miri's Hostinger to GoDaddy (all email records copied, GoDaddy's extra DMARC removed); fredielectronics.com now serves the new site. Added sitemap/robots/canonical, second email (`email2` column added to live DB by hand), LinkedIn → /in/fredielectronics, LED intro "since 2010", FAV slide text, FAV slides rotate with reduced motion. Restored old signature images + catalogue PDFs under `wp-content/uploads/2026/05/`. 2026-11-23: created 7 mailboxes in cPanel and switched email delivery to Namecheap (MX/SPF/DKIM in GoDaddy, cPanel routing Local); old mail still to copy from Hostinger with Thunderbird.
+- **2026-12-08 (Claude Code Cloud)** – Added a password-protected 360° hotel sound-plan tour (Ecler speakers, faces blurred) as a static folder `~/fredielectronics_public/projekt/hotel-ecler/` via cPanel File Manager + Directory Privacy; returns 401 without login, main site unaffected. No site code changed.
