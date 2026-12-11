@@ -70,6 +70,7 @@ export interface Config {
     projects: Project;
     services: Service;
     brands: Brand;
+    jobs: Job;
     media: Media;
     clients: Client;
     messages: Message;
@@ -84,6 +85,7 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     brands: BrandsSelect<false> | BrandsSelect<true>;
+    jobs: JobsSelect<false> | JobsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
     messages: MessagesSelect<false> | MessagesSelect<true>;
@@ -301,6 +303,61 @@ export interface Brand {
   createdAt: string;
 }
 /**
+ * Open positions shown on the "Karriera" page. Each job gets its own link you can share. Switch the language at the top to add the English text.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs".
+ */
+export interface Job {
+  id: number;
+  /**
+   * e.g. "Teknik për instalime LED"
+   */
+  title: string;
+  /**
+   * Filled in from the title. Becomes fredielectronics.com/karriera/<this>. Do not change once shared.
+   */
+  slug?: string | null;
+  /**
+   * e.g. Instalime, Shitje, Zyrë
+   */
+  department?: string | null;
+  location?: string | null;
+  employmentType: 'full' | 'part' | 'intern' | 'contract' | 'seasonal';
+  /**
+   * 2–3 sentences. Shown in the list and in the preview when the link is shared.
+   */
+  summary: string;
+  /**
+   * One point per line.
+   */
+  responsibilities?: string | null;
+  /**
+   * One point per line.
+   */
+  requirements?: string | null;
+  /**
+   * One point per line.
+   */
+  benefits?: string | null;
+  published?: boolean | null;
+  showSalary?: boolean | null;
+  /**
+   * e.g. 700–900 € / muaj (neto)
+   */
+  salary?: string | null;
+  /**
+   * Optional. After this day the job leaves the list (its link still works and says it is closed).
+   */
+  closesAt?: string | null;
+  /**
+   * Optional. Empty = the email from Site settings.
+   */
+  applyEmail?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Institutions you worked for and brands you partner with. Add a logo when you have one.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -394,6 +451,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'brands';
         value: number | Brand;
+      } | null)
+    | ({
+        relationTo: 'jobs';
+        value: number | Job;
       } | null)
     | ({
         relationTo: 'media';
@@ -513,6 +574,28 @@ export interface ServicesSelect<T extends boolean = true> {
 export interface BrandsSelect<T extends boolean = true> {
   name?: T;
   logo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs_select".
+ */
+export interface JobsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  department?: T;
+  location?: T;
+  employmentType?: T;
+  summary?: T;
+  responsibilities?: T;
+  requirements?: T;
+  benefits?: T;
+  published?: T;
+  showSalary?: T;
+  salary?: T;
+  closesAt?: T;
+  applyEmail?: T;
   updatedAt?: T;
   createdAt?: T;
 }

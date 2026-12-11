@@ -2,7 +2,8 @@
 
 import React from 'react'
 import type { Shell } from '@/lib/getHomeData'
-import { homePath, servicePath } from '@/lib/routes'
+import { careersPath, homePath, servicePath } from '@/lib/routes'
+import { JOB_UI } from '@/lib/jobsUi'
 import { UI } from '@/lib/ui'
 import { Icon } from './Icons'
 
@@ -20,7 +21,7 @@ export function Footer({ shell, favLink = 'https://fav.al/', onJump }: { shell: 
             <img src="/brand/logo-black.png" alt="Fredi Electronics" />
             <p>Fredi Electronics sh.p.k.<br />{settings.address}<br /><a href={`tel:+${settings.whatsapp}`}>{settings.phone}</a><br /><a href={`mailto:${settings.email}`}>{settings.email}</a>{settings.email2 && <><br /><a href={`mailto:${settings.email2}`}>{settings.email2}</a></>}</p>
           </div>
-          <div><h4>{t.f_nav}</h4><ul>{nav.map(([id, label]) => <li key={id}><a {...link(id)}>{label}</a></li>)}</ul></div>
+          <div><h4>{t.f_nav}</h4><ul>{nav.map(([id, label]) => <li key={id}><a {...link(id)}>{label}</a></li>)}<li><a href={careersPath(locale)}>{JOB_UI[locale].nav}</a></li></ul></div>
           <div><h4>{t.nav_services}</h4><ul>{services.map((s) => <li key={s.slug}><a href={servicePath(locale, s.slug)}>{s.title}</a></li>)}</ul></div>
           <div><h4>{t.f_follow}</h4><ul>
             {settings.instagram && <li><a href={`https://instagram.com/${settings.instagram}`} target="_blank" rel="noopener">Instagram</a></li>}

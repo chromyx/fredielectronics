@@ -6,4 +6,6 @@ export const SLUG_CAT = Object.fromEntries(Object.entries(CAT_SLUG).map(([k, v])
 
 export const homePath = (l: Locale, anchor = '') => (l === 'sq' ? '/' : '/en') + (anchor ? `#${anchor}` : '')
 export const servicePath = (l: Locale, slug: string) => (l === 'sq' ? `/sherbimet/${slug}` : `/en/services/${slug}`)
+export const careersPath = (l: Locale) => (l === 'sq' ? '/karriera' : '/en/careers')
+export const jobPath = (l: Locale, slug: string) => `${careersPath(l)}/${slug}`
 export const categoryPath = (l: Locale, c: Category) => (l === 'sq' ? `/projektet/${CAT_SLUG[c]}` : `/en/projects/${CAT_SLUG[c]}`)

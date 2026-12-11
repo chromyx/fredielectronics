@@ -217,3 +217,100 @@ export async function getShell(locale: Locale) {
   const [projects, settings, services] = await Promise.all([loadProjects(locale), loadSettings(locale), loadServices(locale)])
   return makeShell(locale, settings, services, projects)
 }
+
+/* ---------- careers ---------- */
+
+export type JobCard = {
+  slug: string
+  title: string
+  department: string
+  location: string
+  type: string
+  salary: string | null
+  summary: string
+  closesAt: string | null
+  closesLabel: string | null
+  postedAt: string
+  postedLabel: string
+  open: boolean
+}
+export type JobFull = JobCard & { responsibilities: string[]; requirements: string[]; benefits: string[]; applyEmail: string }
+export type CareersPageData = NonNullable<Awaited<ReturnType<typeof getCareersPage>>>
+export type JobPageData = NonNullable<Awaited<ReturnType<typeof getJobPage>>>
+
+type JobDoc = {
+  slug?: string | null; title: string; department?: string | null; location?: string | null; employmentType?: string | null
+  summary?: string | null; responsibilities?: string | null; requirements?: string | null; benefits?: string | null
+  showSalary?: boolean | null; salary?: string | null; closesAt?: string | null; applyEmail?: string | null; createdAt: string
+}
+
+// "one point per line" fields; leading dashes or bullets typed by hand are dropped
+const lines = (s?: string | null) => (s || '').split('\n').map((x) => x.replace(/^[\s\-–•*]+/, '').trim()).filter(Boolean)
+
+// Dates are formatted here on the server so the page shows the same text before and after it loads.
+const fmtDate = (iso: string, locale: Locale) =>
+  new Date(iso).toLocaleDateString(locale === 'sq' ? 'sq-AL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Tirane' })
+
+// a job stays open through its whole deadline day (Tirana time)
+const isOpen = (closesAt?: string | null) => {
+  if (!closesAt) return true
+  const day = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Europe/Tirane' })
+  return day(new Date(closesAt)) >= day(new Date())
+}
+
+function toJob(d: JobDoc, locale: Locale, fallbackEmail: string): JobFull {
+  return {
+    slug: d.slug || '',
+    title: d.title,
+    department: d.department || '',
+    location: d.location || '',
+    type: d.employmentType || 'full',
+    salary: d.showSalary && d.salary ? d.salary : null,
+    summary: d.summary || '',
+    closesAt: d.closesAt || null,
+    closesLabel: d.closesAt ? fmtDate(d.closesAt, locale) : null,
+    postedAt: d.createdAt,
+    postedLabel: fmtDate(d.createdAt, locale),
+    open: isOpen(d.closesAt),
+    responsibilities: lines(d.responsibilities),
+    requirements: lines(d.requirements),
+    benefits: lines(d.benefits),
+    applyEmail: d.applyEmail || fallbackEmail,
+  }
+}
+
+async function loadJobs(locale: Locale, slug?: string) {
+  const payload = await getDb()
+  const res = await payload.find({
+    collection: 'jobs',
+    where: slug ? { and: [{ published: { equals: true } }, { slug: { equals: slug } }] } : { published: { equals: true } },
+    sort: '-createdAt',
+    limit: slug ? 1 : 100,
+    depth: 0,
+    locale,
+  })
+  return res.docs as unknown as JobDoc[]
+}
+
+/** The careers list: open positions only, newest first. */
+export async function getCareersPage(locale: Locale) {
+  const [shell, docs] = await Promise.all([getShell(locale), loadJobs(locale)])
+  const email = shell.settings.email2 || shell.settings.email
+  return { shell, jobs: docs.map((d) => toJob(d, locale, email)).filter((j) => j.open && j.slug) as JobCard[] }
+}
+
+/** One position by its web address; a closed one still opens (and says it is closed). */
+export async function getJobPage(locale: Locale, slug: string) {
+  const [shell, docs] = await Promise.all([getShell(locale), loadJobs(locale, slug)])
+  if (!docs[0]) return null
+  return { shell, job: toJob(docs[0], locale, shell.settings.email2 || shell.settings.email) }
+}
+
+/** Addresses of open positions, for sitemap.xml. Empty if the database can't be read (e.g. during the build). */
+export async function getOpenJobSlugs() {
+  try {
+    return (await loadJobs('sq')).filter((d) => d.slug && isOpen(d.closesAt)).map((d) => ({ slug: d.slug as string, updated: d.createdAt }))
+  } catch {
+    return []
+  }
+}

@@ -12,6 +12,7 @@ import { Clients } from './collections/Clients'
 import { Messages } from './collections/Messages'
 import { Services } from './collections/Services'
 import { Brands } from './collections/Brands'
+import { Jobs } from './collections/Jobs'
 import { SiteSettings } from './globals/SiteSettings'
 import { HomePage } from './globals/HomePage'
 
@@ -28,7 +29,7 @@ export default buildConfig({
       titleSuffix: ' – Fredi Electronics',
     },
   },
-  collections: [Projects, Services, Brands, Media, Clients, Messages, Users],
+  collections: [Projects, Services, Brands, Jobs, Media, Clients, Messages, Users],
   globals: [HomePage, SiteSettings],
   // Every text the visitor reads exists in Albanian (default) and English.
   localization: {

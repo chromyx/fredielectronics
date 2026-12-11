@@ -288,3 +288,55 @@ html:not(.motion) .wall-tile img { transition: none; }
 .c-social a { width: 48px; height: 48px; border-radius: 8px; background: rgba(255,255,255,.08); color: #fff; }
 .c-social a:hover { background: #fff; color: var(--navy); }
 .c-social svg { width: 20px; height: 20px; }
+
+/* careers: list (/karriera) and one opening (/karriera/<slug>) */
+.jobs-hero, .job-hero { padding-bottom: clamp(40px, 5vw, 76px); }
+.job-title { max-width: 22ch; }
+.jobs-h { font-size: clamp(24px, 2vw, 32px); margin-bottom: 20px; }
+.job-list { list-style: none; display: grid; gap: 14px; }
+.job-row { display: grid; grid-template-columns: 1fr auto; gap: 14px 32px; align-items: center; padding: clamp(20px, 2vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.job-row:hover { border-color: var(--steel); box-shadow: 0 12px 32px rgba(20,28,42,.08); transform: translateY(-1px); }
+.job-row h3 { font-size: clamp(20px, 1.3vw + 10px, 26px); }
+.job-row p { color: var(--mut); margin-top: 6px; max-width: 72ch; }
+.job-row > svg { width: 24px; height: 24px; color: var(--steel); }
+.job-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.job-chips li { padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--sky); color: var(--steel-d); }
+.job-chips li.pay { background: #e3f6ec; color: #146c3c; }
+.job-chips li.due { background: var(--mist); color: var(--mut); font-weight: 500; }
+.job-hero .job-chips { margin-top: 22px; }
+.job-hero .job-chips li { background: rgba(255,255,255,.1); color: #e4ebf3; }
+.job-hero .job-chips li.pay { background: rgba(47,212,128,.18); color: #c3f3d8; }
+.job-closed { display: inline-block; margin-top: 20px; padding: 9px 14px; border-radius: 6px; background: rgba(255,90,79,.16); color: #ffd6d3; font-weight: 600; }
+.job-spont { margin-top: 30px; color: var(--mut); }
+.job-spont a, .job-note a { color: var(--steel-d); font-weight: 600; }
+.job-empty { max-width: 62ch; }
+.job-empty h2 { font-size: clamp(24px, 2vw, 32px); }
+.job-empty p { color: var(--mut); margin: 12px 0 24px; }
+.section.job-body { padding-top: clamp(40px, 4vw, 72px); padding-bottom: clamp(32px, 3vw, 48px); }
+.job-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(32px, 4vw, 80px); align-items: start; }
+.job-summary { font-size: clamp(17px, .4vw + 12px, 20px); line-height: 1.6; max-width: 68ch; }
+.job-summary + .job-summary { margin-top: 14px; }
+.job-block h2 { font-size: clamp(22px, 1.4vw + 10px, 28px); margin: 40px 0 16px; }
+.job-points { list-style: none; display: grid; gap: 12px; max-width: 68ch; }
+.job-points li { position: relative; padding-left: 26px; line-height: 1.55; }
+.job-points li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--steel); }
+.job-side { position: sticky; top: 100px; }
+.job-card { display: grid; gap: 14px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--mist); }
+.job-card dl { display: grid; gap: 10px; margin-bottom: 6px; }
+.job-card dl div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.job-card dt { color: var(--mut); font-size: var(--t-sm); }
+.job-card dd { font-weight: 600; text-align: right; }
+.job-card .btn { width: 100%; }
+.job-note { font-size: 14px; color: var(--mut); line-height: 1.5; }
+.job-share { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+.job-share span { font-size: 14px; color: var(--mut); margin-right: 4px; }
+.job-share a, .job-share button { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--navy); font: 600 14px var(--body); cursor: pointer; transition: border-color .2s; }
+.job-share a:hover, .job-share button:hover { border-color: var(--steel); }
+.job-share svg { width: 18px; height: 18px; }
+.job-back { padding-bottom: clamp(56px, 6vw, 96px); }
+@media (max-width: 900px) {
+  .job-grid { grid-template-columns: 1fr; }
+  .job-side { position: static; }
+  .job-row { grid-template-columns: 1fr; }
+  .job-row > svg { display: none; }
+}
